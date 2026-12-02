@@ -1,0 +1,110 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "applicationName": {
+            "type": "string",
+            "defaultValue": "myapp"
+        },
+        "environment": {
+            "type": "string",
+            "defaultValue": "dev",
+            "allowedValues": [
+                "dev",
+                "test",
+                "prod"
+            ]
+        }
+    },
+    "variables": {
+        "prefix": "st",
+        "suffix": "[uniqueString(resourceGroup().id)]",
+        "storageName": "[concat(variables('prefix'), parameters('applicationName'), parameters('environment'))]"
+    },
+    "functions": [
+        {
+            "namespace": "custom",
+            "members": {
+                "generateName": {
+                    "parameters": [
+                        {
+                            "name": "prefix",
+                            "type": "string"
+                        },
+                        {
+                            "name": "appName",
+                            "type": "string"
+                        },
+                        {
+                            "name": "env",
+                            "type": "string"
+                        }
+                    ],
+                    "output": {
+                        "type": "string",
+                        "value": "[toLower(concat(parameters('prefix'), '-', parameters('appName'), '-', parameters('env')))]"
+                    }
+                },
+                "addNumbers": {
+                    "parameters": [
+                        {
+                            "name": "a",
+                            "type": "int"
+                        },
+                        {
+                            "name": "b",
+                            "type": "int"
+                        }
+                    ],
+                    "output": {
+                        "type": "int",
+                        "value": "[add(parameters('a'), parameters('b'))]"
+                    }
+                }
+            }
+        }
+    ],
+    "resources": [],
+    "outputs": {
+        "applicationName": {
+            "type": "string",
+            "value": "[parameters('applicationName')]"
+        },
+        "storageAccountName": {
+            "type": "string",
+            "value": "[variables('storageName')]"
+        },
+        "keyVaultName": {
+            "type": "string",
+            "value": "[custom.generateName('kv', parameters('applicationName'), parameters('environment'))]"
+        },
+        "webAppName": {
+            "type": "string",
+            "value": "[custom.generateName('webapp', parameters('applicationName'), parameters('environment'))]"
+        },
+        "additionResult": {
+            "type": "int",
+            "value": "[custom.addNumbers(10, 20)]"
+        },
+        "selectedSku": {
+            "type": "string",
+            "value": "[if(equals(parameters('environment'), 'prod'), 'Standard_GRS', 'Standard_LRS')]"
+        },
+        "resourceGroupName": {
+            "type": "string",
+            "value": "[resourceGroup().name]"
+        },
+        "location": {
+            "type": "string",
+            "value": "[resourceGroup().location]"
+        },
+        "uniqueSuffix": {
+            "type": "string",
+            "value": "[variables('suffix')]"
+        },
+        "deploymentTime": {
+            "type": "string",
+            "value": "[deployment().name]"
+        }
+    }
+}

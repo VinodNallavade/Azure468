@@ -31,7 +31,7 @@ Import-Module Az.Resources
 Import-Module Az.Websites
 
 # ---------- 3. Sign in to Azure ----------
-Connect-AzAccount -Tenant "91f820e7-a557-448d-8ccf-c7452516ce24"
+Connect-AzAccount -Tenant "Tenant-Id"
 
 Get-AzSubscription |
     Select-Object Name, Id, State |

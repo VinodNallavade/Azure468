@@ -1,0 +1,32 @@
+{
+  "location": {
+    "value": "centralindia"
+  },
+  "storageAccountName": {
+    "value": "prodstorage121231312313"
+  },
+  "storageSku": {
+    "value": "Standard_ZRS"
+  },
+  "keyVaultName": {
+    "value": "prodkeyvault121231312313"
+  },
+  "keyVaultSku": {
+    "value": "standard"
+  },
+  "appServicePlanName": {
+    "value": "prod-appservice-plan-121231312313"
+  },
+  "appServicePlanSku": {
+    "value": "S1"
+  },
+  "webAppName": {
+    "value": "prod-webapp-121231312313"
+  },
+  "linuxFxVersion": {
+    "value": "NODE|22-lts"
+  },
+  "environment": {
+    "value": "prod"
+  }
+}

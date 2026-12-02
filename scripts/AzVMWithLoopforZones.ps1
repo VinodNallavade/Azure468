@@ -1,6 +1,6 @@
 ﻿
 $location = "eastus"
-$tenantId = "91f820e7-a557-448d-8ccf-c7452516ce24"
+$tenantId = "Tenant-Id"
 $tags = @{Environment="Production"; Owner="Vinod"}
 $resourcegroupname = "azrg-vmlab-eastus-0468"
 

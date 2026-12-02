@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 # STEP 0 - LOGIN AND VARIABLES
 # ============================================================
 
-Connect-AzAccount -tenant 91f820e7-a557-448d-8ccf-c7452516ce24 -Subscription 'b36625e9-5631-467e-97b9-752881063bba'
+Connect-AzAccount -tenant Tenant-Id -Subscription 'Subscription-Id'
 
 # Uncomment if you need to select a subscription
 # Set-AzContext -SubscriptionId "<subscription-id>"

@@ -10,7 +10,7 @@ $user     = "azureadmin"
 $password = "Demo@Pass12345!"      # demo password only
 $myIp     = "*"                    # better: put your public IP here, like 1.2.3.4/32
 
-Connect-AzAccount -Tenant "91f820e7-a557-448d-8ccf-c7452516ce24" -Subscription "VinodNallavade"
+Connect-AzAccount -Tenant "Tenant-Id" -Subscription "VinodNallavade"
 # ---- 1. Resource group ----
 New-AzResourceGroup -Name $rg -Location $location
 

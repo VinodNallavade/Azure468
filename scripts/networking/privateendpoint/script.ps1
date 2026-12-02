@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 # 1. LOGIN AND VARIABLES
 # ------------------------------------------------------------
 
-Connect-AzAccount -tenant 91f820e7-a557-448d-8ccf-c7452516ce24 -Subscription 'b36625e9-5631-467e-97b9-752881063bba'
+Connect-AzAccount -tenant Tenant-Id -Subscription 'Subscription-Id'
 
 $location = "centralindia"
 $suffix = Get-Random -Minimum 100000 -Maximum 999999

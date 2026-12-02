@@ -1,0 +1,117 @@
+Define parameters
+
+
+"parameters": {
+    "storageAccountName": {
+        "type": "string"
+    },
+    "location": {
+        "type": "string",
+        "defaultValue": "centralindia"
+    },
+    "storageSku": {
+        "type": "string",
+        "defaultValue": "Standard_LRS"
+    }
+}
+
+
+
+
+Access the parameters
+
+
+"name": "[parameters('storageAccountName')]",
+"location": "[parameters('location')]",
+"sku": {
+    "name": "[parameters('storageSku')]"
+}
+
+
+parameters properties
+
+"parameters": {
+    "environment": {
+        "type": "string",
+        "defaultValue": "dev",
+        "allowedValues": [
+            "dev",
+            "test",
+            "prod"
+        ],
+        "metadata": {
+            "description": "Deployment environment"
+        },
+
+    }
+}
+
+Property	Purpose
+type	Defines the data type
+defaultValue	Value used when no input is supplied
+allowedValues	Restricts accepted values
+minLength	Minimum string or array length
+maxLength	Maximum string or array length
+minValue	Minimum integer value
+maxValue	Maximum integer value
+metadata	Additional information about the parameter
+
+
+Data type	Purpose	Example
+string	Text values	"centralindia"
+int	Integer values	2
+bool	Boolean values	true
+array	Collection of values	["dev", "prod"]
+object	Structured configuration	{"name":"B1"}
+secureString	Sensitive text	Password
+secureObject	Sensitive object	Credentials
+
+
+
+
+Variables
+Variables are values defined or calculated internally within an ARM template.
+Unlike parameters, variables cannot be directly overridden during deployment.
+
+
+Definition of variables
+"variables": {
+    "storageName": "starmdemo12345",
+    "keyVaultName": "kv-arm-demo",
+    "appServicePlanName": "asp-arm-demo"
+
+
+Accessing the variables
+"name": "[variables('storageName')]"
+
+
+
+
+"parameters": {
+    "environment": {
+        "type": "string",
+        "defaultValue": "dev"
+    }
+},
+"variables": {
+    "storageName": "[concat('st', parameters('environment'), uniqueString(resourceGroup().id))]",
+    "keyVaultName": "[concat('kv-', parameters('environment'))]"
+}
+
+
+
+
+
+
+Functions
+
+ResourceGroup()  -- ResourceGroup information (id,name,location of RG)
+
+
+if(equals(parameters('environment'), 'prod'), 'Standard_GRS', 'Standard_LRS')
+
+if
+ env is prod
+   return Standard_GRS
+
+ Standard_LRS  
