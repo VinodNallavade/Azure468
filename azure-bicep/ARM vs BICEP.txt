@@ -1,0 +1,141 @@
+ARM Templates
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "stmyazuredemo12345",
+      "location": "centralindia",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2"
+    }
+  ]
+}
+
+Declarative
+resource azstorage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: 'stmyazuredemo12345'
+  location: 'centralindia'
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+}
+
+
+Imperative 
+New-AzStorageAccount `
+    -ResourceGroupName "azrg-demo" `
+    -Name "stmyazuredemo12345" `
+    -Location "centralindia" `
+    -SkuName Standard_LRS `
+    -Kind StorageV2
+
+
+
+winget install -e --id Microsoft.Bicep
+
+
+parameters in Bicep
+
+@description('Name of the storage account')
+@minLength(3)
+@maxLength(24)
+param storageName string
+
+@allowed([
+  'Standard_LRS'
+  'Standard_GRS'
+  'Standard_ZRS'
+])
+param storageSku string = 'Standard_LRS'
+
+@secure()
+param password string
+
+
+
+Function	            Purpose
+resourceGroup()	        Current resource group details
+subscription()	        Current subscription details
+uniqueString()	        Generate a deterministic unique string
+toLower()	            Convert text to lowercase
+toUpper()	            Convert text to uppercase
+concat()	            Combine values
+length()	            Return length
+contains()	            Check whether a value exists
+guid()	                Generate a deterministic GUID
+utcNow()	            Current UTC time; allowed in parameter defaults
+
+
+
+
+
+func generateName(prefix string, environment string) string =>
+  '${prefix}-${environment}'
+
+output appName string = generateName('webapp', 'dev')
+
+
+deploy a bicep
+
+-- Azure CLI
+-- Azure Powershll
+-- Azure Rest apiVersion
+-- VS code extenstion also
+
+
+
+Parameter files ---
+Module
+Azure Container register  -- central store with different versions of our bicep 
+
+
+
+
+Bicep Modules
+
+
+bicep file ---  
+
+
+structurre
+
+
+
+bicep-demo
+    main.bicep
+ modules
+    storage.bicep
+    keyvault.bicep
+ parameters
+     dev.bicepparam
+    prod.bicepparam
+
+
+
+
+storage  -- Local file system
+          --  Azure cloud
+      
+Sharing  -- ACR
+Versioning  -- v1,v2,v3
+reusability  -- only in this project, centralized (ACR)
+
+
+
+Local Module access
+
+module storage './modules/storage.bicep' = {
+  name: 'storageDeployment'
+}
+
+ACR Module access
+
+module storage 'br:myregistry.azurecr.io/bicep/storage:v1' = {
+  name: 'storageDeployment'
+}

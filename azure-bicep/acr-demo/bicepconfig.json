@@ -1,0 +1,10 @@
+{
+  "moduleAliases": {
+    "br": {
+      "contoso": {
+        "registry": "acrbicep474914.azurecr.io",
+        "modulePath": "bicep"
+      }
+    }
+  }
+}
